@@ -4,10 +4,13 @@
 
 ## Scope
 
-This repository tests **one** claim from *Error-Free Linear Attention is a Free Lunch: Exact Solution from
-Continuous-Time Dynamics* (Lei, Zhang, Poria; arXiv [2512.12602](https://arxiv.org/abs/2512.12602)). The claim
-is the pixel-level sequential-MNIST robustness comparison between EFLA and DeltaNet in Figure 1, top row
-(page 7). **We do not test the paper's 340M and 1.3B language-model results.**
+This repository tests **one** claim from *Exact Flow Linear Attention: Exact Solution from Continuous-Time
+Dynamics* (Lei, Zhang, Poria; arXiv [2512.12602](https://arxiv.org/abs/2512.12602), title as on arXiv v5,
+2026-09-28). The claim is the pixel-level sequential-MNIST robustness comparison between EFLA and DeltaNet in
+Figure 1, top row (page 7). **We do not test the paper's 340M and 1.3B language-model results.**
+
+The authors' code repository uses a different title for the same paper, *Error-Free Linear Attention is a Free
+Lunch: Exact Solution from Continuous-Time Dynamics*.
 
 ## Upstream code
 
