@@ -1,0 +1,7 @@
+Resolved 43 packages in 1ms
+Checked 42 packages in 6ms
+baseline GPU memory before the runs:
+memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+1453 MiB, 16311 MiB, 0 %
+start 2026-12-09T22:51:59+02:00
+end 2026-12-09T23:17:09+02:00 | DeltaNet seed43 exit=0 | efla seed44 exit=0 | wall_clock_s=1510
