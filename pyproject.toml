@@ -1,0 +1,26 @@
+[project]
+name = "efla-smnist-repro"
+version = "0.1.0"
+description = "Reproduction of the EFLA (arXiv 2512.12602) sequential-MNIST robustness claim (Figure 1, top row)"
+requires-python = "==3.12.*"
+dependencies = [
+    "torch>=2.7",
+    "torchvision",
+    "matplotlib",
+    "numpy",
+    "tqdm",
+]
+
+[tool.uv]
+# Experiments run on Linux (WSL2 Ubuntu locally, Linux for the Space / judges).
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+# CUDA 12.8 wheels: include sm_120 (RTX 50xx / Blackwell) and run on drivers >= 570.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
