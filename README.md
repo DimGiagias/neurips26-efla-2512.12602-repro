@@ -46,6 +46,52 @@ So `--method DeltaNet --seed 43` and `--method efla --seed 44` reproduce the aut
 initial weights and same training-batch order). GPU arithmetic can still differ across hardware and PyTorch
 versions, so results are not expected to match bit for bit.
 
+## Runs
+
+| Name | Seeds | Purpose | Used for the verdict |
+|---|---|---|---|
+| `smoke` | EFLA 0 | Timing and GPU-memory check | No |
+| `authors-seeds` | DeltaNet 43, EFLA 44 | The authors' own configuration (upstream seeds = 42 + GPU index) | No |
+| `matched-seeds` | 0, 1, 2, 3, 4 for both methods | Decides the verdict | Yes |
+
+Both methods build the same parameters in the same order and differ only in the recurrent update. With the same
+seed they therefore start from identical weights and see the same training batches.
+
+## Verdict rule (registered 2026-12-11, before the `matched-seeds` runs)
+
+Official falsification criterion, from the hackathon claim list:
+
+> With matched architecture, training and learning rate, EFLA's accuracy under intensity scaling (scale >= 3) or
+> Gaussian noise (std 0.2) is not at least ~15 points higher than DeltaNet's when averaged over several seeds, or
+> the gap is within seed-to-seed spread.
+
+How we apply it:
+
+1. **Data.** Only the 10 `matched-seeds` runs count: seeds 0–4, each with both methods. We don't add, drop or
+   replace seeds after seeing results. A run that crashes is rerun once with the same seed, and both attempts stay
+   in `logs/`.
+2. **Decision points.** Intensity scales 3, 4, 5, 6, 7, 8, 9 and 10 (the criterion says "scale >= 3"), plus noise
+   std 0.2. The paper gives numbers for three of them: scale 3, scale 10 and noise 0.2.
+3. **Gap and spread.** At each decision point and for each seed *s*, gap(*s*) = EFLA accuracy − DeltaNet accuracy.
+   The mean gap is the average over the 5 seeds. The spread is the sample standard deviation (n − 1) of accuracy
+   across the 5 seeds, computed separately for each method.
+4. **A point passes** if both hold:
+   - mean gap ≥ 15.0 percentage points, and
+   - mean gap > 2 × max(SD<sub>EFLA</sub>, SD<sub>DeltaNet</sub>), meaning the gap is larger than the seed-to-seed
+     spread.
+5. **Verdict.** The claim is **supported** if every decision point passes. It is **falsified** if any point
+   fails, and we name the points that failed.
+
+Also reported, but these do not change the verdict:
+
+- **Consistency with the paper's numbers.** This covers clean, scale 3, scale 10 and noise 0.2, for both methods.
+  A paper value counts as consistent if |paper − our mean| ≤ max(5, 2 × our SD). The paper's values are
+  approximate, read from a figure, and come from one run per method.
+- **Determinism.** EFLA seed 0 also ran as the `smoke` run. We report whether the two runs give identical
+  accuracies.
+
+The same rule is written in machine-readable form in [`results.json`](results.json).
+
 ## Environment
 
 - [uv](https://docs.astral.sh/uv/) project: `pyproject.toml` plus a pinned `uv.lock` (Python 3.12, torch

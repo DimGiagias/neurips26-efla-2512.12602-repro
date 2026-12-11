@@ -1,0 +1,39 @@
+{
+  "claim_id": "2512.12602/figure-1",
+  "paper": {
+    "arxiv_id": "2512.12602",
+    "title": "Exact Flow Linear Attention: Exact Solution from Continuous-Time Dynamics",
+    "source": "Figure 1, top row (page 7)"
+  },
+  "claim": "On pixel-level sequential MNIST with a d=64 linear-attention classifier and matched learning rate 1e-3, EFLA and DeltaNet both reach about 92% clean accuracy. Under input intensity scaling, EFLA keeps about 58% at scale 3 and 45% at scale 10, while DeltaNet drops to about 23% and 20%. Under additive Gaussian noise with std 0.2, EFLA keeps about 59% and DeltaNet about 19%.",
+  "falsification_criterion": "With matched architecture, training and learning rate, EFLA's accuracy under intensity scaling (scale >= 3) or Gaussian noise (std 0.2) is not at least ~15 points higher than DeltaNet's when averaged over several seeds, or the gap is within seed-to-seed spread.",
+  "reported": {
+    "note": "Approximate test accuracies (%) from the claim, read from Figure 1; one run per method.",
+    "efla": {"clean": 92, "intensity_x3": 58, "intensity_x10": 45, "noise_0.2": 59},
+    "deltanet": {"clean": 92, "intensity_x3": 23, "intensity_x10": 20, "noise_0.2": 19}
+  },
+  "verdict_rule": {
+    "registered": "2026-12-11, before the matched-seeds runs",
+    "runs": "matched-seeds only: seeds [0, 1, 2, 3, 4], each run with both methods (efla, DeltaNet). The smoke and authors-seeds runs are not used. Seeds are not added, dropped or replaced after results are seen. A crashed run is rerun once with the same seed; both attempts stay in logs/.",
+    "decision_points": ["intensity_x3", "intensity_x4", "intensity_x5", "intensity_x6", "intensity_x7", "intensity_x8", "intensity_x9", "intensity_x10", "noise_0.2"],
+    "gap": "per seed s: gap(s) = acc_efla(s) - acc_deltanet(s); mean_gap = mean over the 5 seeds",
+    "spread": "sd = sample standard deviation (n-1) of accuracy across the 5 seeds, per method",
+    "point_passes_if": "mean_gap >= 15.0 and mean_gap > 2 * max(sd_efla, sd_deltanet)",
+    "supported_if": "every decision point passes",
+    "falsified_if": "any decision point fails (the failing points are listed)",
+    "secondary_not_deciding": [
+      "consistency with reported values (clean, intensity_x3, intensity_x10, noise_0.2 for both methods): consistent if |reported - mean| <= max(5, 2 * sd)",
+      "determinism: efla seed 0 in matched-seeds vs the smoke run"
+    ]
+  },
+  "tolerance": {
+    "min_mean_gap_pp": 15.0,
+    "gap_must_exceed_sd_multiple": 2.0,
+    "reported_value_consistency_pp": "max(5, 2 * sd)"
+  },
+  "measured": null,
+  "verdict": null,
+  "entrypoint": null,
+  "hardware": "NVIDIA GeForce RTX 5060 Ti 16 GB (driver 610.57), WSL2 Ubuntu 26.04, Python 3.12.16, torch 2.11.0+cu128",
+  "runtime_min": null
+}
