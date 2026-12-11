@@ -1,0 +1,51 @@
+$ uv run --locked python mnist.py --method efla --seed 4 --out-dir runs/matched-seeds
+method=efla seed=4 device=cuda:0 (NVIDIA GeForce RTX 5060 Ti) torch=2.11.0+cu128 out_dir=runs/matched-seeds
+[GPU 0] EFLA Training Started...
+[GPU 0 | EFLA] Step 50/469 (11%) | Loss: 1.1749
+[GPU 0 | EFLA] Step 100/469 (21%) | Loss: 0.5480
+[GPU 0 | EFLA] Step 150/469 (32%) | Loss: 0.4886
+[GPU 0 | EFLA] Step 200/469 (43%) | Loss: 0.3414
+[GPU 0 | EFLA] Step 250/469 (53%) | Loss: 0.2563
+[GPU 0 | EFLA] Step 300/469 (64%) | Loss: 0.1873
+[GPU 0 | EFLA] Step 350/469 (75%) | Loss: 0.3139
+[GPU 0 | EFLA] Step 400/469 (85%) | Loss: 0.2101
+[GPU 0 | EFLA] Step 450/469 (96%) | Loss: 0.2862
+[GPU 0 | EFLA] Step 469/469 (100%) | Loss: 0.1627
+[GPU 0] Testing OOD Intensity...
+  -> [GPU 0] OOD Intensity (Param=1.0): 93.79%
+  -> [GPU 0] OOD Intensity (Param=2.0): 84.91%
+  -> [GPU 0] OOD Intensity (Param=3.0): 70.85%
+  -> [GPU 0] OOD Intensity (Param=4.0): 60.62%
+  -> [GPU 0] OOD Intensity (Param=5.0): 54.33%
+  -> [GPU 0] OOD Intensity (Param=6.0): 50.56%
+  -> [GPU 0] OOD Intensity (Param=7.0): 47.52%
+  -> [GPU 0] OOD Intensity (Param=8.0): 44.93%
+  -> [GPU 0] OOD Intensity (Param=9.0): 43.23%
+  -> [GPU 0] OOD Intensity (Param=10.0): 41.65%
+[GPU 0] Testing Additive Noise...
+  -> [GPU 0] Additive Noise (Param=0.0): 93.79%
+  -> [GPU 0] Additive Noise (Param=0.1): 84.84%
+  -> [GPU 0] Additive Noise (Param=0.2): 58.50%
+  -> [GPU 0] Additive Noise (Param=0.3): 38.40%
+  -> [GPU 0] Additive Noise (Param=0.4): 25.40%
+  -> [GPU 0] Additive Noise (Param=0.5): 19.46%
+  -> [GPU 0] Additive Noise (Param=0.6): 16.38%
+  -> [GPU 0] Additive Noise (Param=0.7): 14.36%
+  -> [GPU 0] Additive Noise (Param=0.8): 12.78%
+  -> [GPU 0] Additive Noise (Param=0.9): 12.64%
+  -> [GPU 0] Additive Noise (Param=1.0): 11.38%
+[GPU 0] Testing Dropout...
+  -> [GPU 0] Dropout (Param=0.0): 93.79%
+  -> [GPU 0] Dropout (Param=0.1): 92.73%
+  -> [GPU 0] Dropout (Param=0.2): 91.11%
+  -> [GPU 0] Dropout (Param=0.3): 89.18%
+  -> [GPU 0] Dropout (Param=0.4): 85.11%
+  -> [GPU 0] Dropout (Param=0.5): 78.91%
+  -> [GPU 0] Dropout (Param=0.6): 69.18%
+  -> [GPU 0] Dropout (Param=0.7): 54.52%
+  -> [GPU 0] Dropout (Param=0.8): 36.60%
+  -> [GPU 0] Dropout (Param=0.9): 19.23%
+  -> [GPU 0] Dropout (Param=1.0): 11.35%
+train 471.1s | test 506.8s | peak mem alloc 4936 MiB, reserved 4980 MiB
+Saved runs/matched-seeds/efla_seed4.json
+exit_code=0 wall_clock_s=982

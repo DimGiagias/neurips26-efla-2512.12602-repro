@@ -1,0 +1,51 @@
+$ uv run --locked python mnist.py --method DeltaNet --seed 0 --out-dir runs/matched-seeds
+method=DeltaNet seed=0 device=cuda:0 (NVIDIA GeForce RTX 5060 Ti) torch=2.11.0+cu128 out_dir=runs/matched-seeds
+[GPU 0] DELTANET Training Started...
+[GPU 0 | DELTANET] Step 50/469 (11%) | Loss: 1.5495
+[GPU 0 | DELTANET] Step 100/469 (21%) | Loss: 1.0499
+[GPU 0 | DELTANET] Step 150/469 (32%) | Loss: 0.6604
+[GPU 0 | DELTANET] Step 200/469 (43%) | Loss: 0.5208
+[GPU 0 | DELTANET] Step 250/469 (53%) | Loss: 0.3799
+[GPU 0 | DELTANET] Step 300/469 (64%) | Loss: 0.3653
+[GPU 0 | DELTANET] Step 350/469 (75%) | Loss: 0.2800
+[GPU 0 | DELTANET] Step 400/469 (85%) | Loss: 0.3362
+[GPU 0 | DELTANET] Step 450/469 (96%) | Loss: 0.2236
+[GPU 0 | DELTANET] Step 469/469 (100%) | Loss: 0.2312
+[GPU 0] Testing OOD Intensity...
+  -> [GPU 0] OOD Intensity (Param=1.0): 92.30%
+  -> [GPU 0] OOD Intensity (Param=2.0): 75.34%
+  -> [GPU 0] OOD Intensity (Param=3.0): 52.01%
+  -> [GPU 0] OOD Intensity (Param=4.0): 46.06%
+  -> [GPU 0] OOD Intensity (Param=5.0): 42.56%
+  -> [GPU 0] OOD Intensity (Param=6.0): 39.79%
+  -> [GPU 0] OOD Intensity (Param=7.0): 37.07%
+  -> [GPU 0] OOD Intensity (Param=8.0): 34.97%
+  -> [GPU 0] OOD Intensity (Param=9.0): 33.39%
+  -> [GPU 0] OOD Intensity (Param=10.0): 31.85%
+[GPU 0] Testing Additive Noise...
+  -> [GPU 0] Additive Noise (Param=0.0): 92.30%
+  -> [GPU 0] Additive Noise (Param=0.1): 42.48%
+  -> [GPU 0] Additive Noise (Param=0.2): 18.68%
+  -> [GPU 0] Additive Noise (Param=0.3): 13.22%
+  -> [GPU 0] Additive Noise (Param=0.4): 12.28%
+  -> [GPU 0] Additive Noise (Param=0.5): 12.16%
+  -> [GPU 0] Additive Noise (Param=0.6): 11.19%
+  -> [GPU 0] Additive Noise (Param=0.7): 11.01%
+  -> [GPU 0] Additive Noise (Param=0.8): 10.55%
+  -> [GPU 0] Additive Noise (Param=0.9): 10.34%
+  -> [GPU 0] Additive Noise (Param=1.0): 10.32%
+[GPU 0] Testing Dropout...
+  -> [GPU 0] Dropout (Param=0.0): 92.30%
+  -> [GPU 0] Dropout (Param=0.1): 89.02%
+  -> [GPU 0] Dropout (Param=0.2): 82.89%
+  -> [GPU 0] Dropout (Param=0.3): 74.19%
+  -> [GPU 0] Dropout (Param=0.4): 62.02%
+  -> [GPU 0] Dropout (Param=0.5): 48.91%
+  -> [GPU 0] Dropout (Param=0.6): 36.73%
+  -> [GPU 0] Dropout (Param=0.7): 28.91%
+  -> [GPU 0] Dropout (Param=0.8): 22.07%
+  -> [GPU 0] Dropout (Param=0.9): 13.21%
+  -> [GPU 0] Dropout (Param=1.0): 10.32%
+train 604.1s | test 499.4s | peak mem alloc 4959 MiB, reserved 5002 MiB
+Saved runs/matched-seeds/deltanet_seed0.json
+exit_code=0 wall_clock_s=1108

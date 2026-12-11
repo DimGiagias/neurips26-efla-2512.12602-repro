@@ -1,0 +1,27 @@
+Resolved 43 packages in 2ms
+Checked 42 packages in 6ms
+baseline GPU memory before the runs:
+memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+1140 MiB, 16311 MiB, 0 %
+2026-12-11T09:36:30+02:00 matched-seeds start
+2026-12-11T09:36:30+02:00 START efla seed=0 attempt=1
+t=1
+2026-12-11T09:54:58+02:00 END   DeltaNet seed=0 attempt=1 exit=0 wall_clock_s=1108
+2026-12-11T09:54:58+02:00 START DeltaNet seed=1 attempt=1
+2026-12-11T10:00:17+02:00 END   efla seed=0 attempt=1 exit=0 wall_clock_s=1427
+2026-12-11T10:00:17+02:00 START efla seed=1 attempt=1
+2026-12-11T10:13:24+02:00 END   DeltaNet seed=1 attempt=1 exit=0 wall_clock_s=1106
+2026-12-11T10:13:24+02:00 START DeltaNet seed=2 attempt=1
+2026-12-11T10:24:12+02:00 END   efla seed=1 attempt=1 exit=0 wall_clock_s=1435
+2026-12-11T10:24:12+02:00 START efla seed=2 attempt=1
+2026-12-11T10:30:56+02:00 END   DeltaNet seed=2 attempt=1 exit=0 wall_clock_s=1052
+2026-12-11T10:30:56+02:00 START DeltaNet seed=3 attempt=1
+2026-12-11T10:46:54+02:00 END   efla seed=2 attempt=1 exit=0 wall_clock_s=1362
+2026-12-11T10:46:54+02:00 START efla seed=3 attempt=1
+2026-12-11T10:48:45+02:00 END   DeltaNet seed=3 attempt=1 exit=0 wall_clock_s=1069
+2026-12-11T10:48:45+02:00 START DeltaNet seed=4 attempt=1
+2026-12-11T11:06:50+02:00 END   DeltaNet seed=4 attempt=1 exit=0 wall_clock_s=1085
+2026-12-11T11:06:50+02:00 START efla seed=4 attempt=1
+2026-12-11T11:09:41+02:00 END   efla seed=3 attempt=1 exit=0 wall_clock_s=1367
+2026-12-11T11:23:12+02:00 END   efla seed=4 attempt=1 exit=0 wall_clock_s=982
+2026-12-11T11:23:12+02:00 matched-seeds end | xargs_exit=0 (0 = all runs succeeded) | wall_clock_s=6402
