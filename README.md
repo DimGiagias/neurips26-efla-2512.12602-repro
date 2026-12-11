@@ -28,7 +28,8 @@ Lunch: Exact Solution from Continuous-Time Dynamics*.
 ## Changes to upstream `mnist.py`
 
 The model (`LinearAttentionClassifier`), data pipeline, training loop (`train_phase`) and the 32 test sweeps
-(`test_phases_all`) are unchanged, apart from the `download` flag.
+(`test_phases_all`) are unchanged, apart from the `download` flag and an opt-in key-normalization switch (change 8)
+that is off by default.
 
 | # | Upstream | This repo | Why |
 |---|---|---|---|
@@ -39,6 +40,7 @@ The model (`LinearAttentionClassifier`), data pipeline, training loop (`train_ph
 | 5 | Paired DeltaNet-vs-EFLA plots (`parallel_*.pdf`) at the end of the script | Removed. Plots are made from the JSON files in the analysis step. | A single-method process has nothing to pair with |
 | 6 | Worker exceptions are caught and printed, and the script exits with code 0 | Exceptions propagate and the script exits non-zero | Failed runs show up as failed in the logs |
 | 7 | `./checkpoints/` created at import time | Created only when a run starts, as `--out-dir` | No stray folders |
+| 8 | EFLA always uses raw keys and DeltaNet always uses L2-normalized keys | Optional `--key-norm {default,l2,raw}`. `default` keeps the upstream behaviour; we checked it bit for bit against upstream (same initial weights, logits and gradients). Non-default runs get a `_l2keys` / `_rawkeys` suffix in their file names. | Used only for the `swapped-keys` ablation, to see which ingredient drives the robustness |
 
 Inside a run, the call order is the same as in the upstream worker:
 `seed_everything(seed)` → data loaders → model initialisation (on CPU) → training → test sweeps → checkpoint.
@@ -53,6 +55,7 @@ versions, so results are not expected to match bit for bit.
 | `smoke` | EFLA 0 | Timing and GPU-memory check | No |
 | `authors-seeds` | DeltaNet 43, EFLA 44 | The authors' own configuration (upstream seeds = 42 + GPU index) | No |
 | `matched-seeds` | 0, 1, 2, 3, 4 for both methods | Decides the verdict | Yes |
+| `swapped-keys` | 0, 1, 2: EFLA with L2-normalized keys, DeltaNet with raw keys | Ablation: is it the EFLA update or the raw keys that gives the robustness? | No, reported separately |
 
 Both methods build the same parameters in the same order and differ only in the recurrent update. With the same
 seed they therefore start from identical weights and see the same training batches.

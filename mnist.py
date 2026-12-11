@@ -101,12 +101,13 @@ class AdditiveGaussianNoise:
 
 
 class LinearAttentionClassifier(torch.nn.Module):
-    def __init__(self, method='efla'):
+    def __init__(self, method='efla', key_norm='default'):  # [patch] key_norm: ablation switch, see README
         super().__init__()
         self.input_proj = torch.nn.Linear(1, DIM, bias=False)
         self.pos_emb = torch.nn.Parameter(torch.randn(SEQ_LEN, DIM) * 0.02)
         self.act = torch.nn.GELU()
-        self.method = method     
+        self.method = method
+        self.key_norm = key_norm  # [patch] 'default' = upstream behaviour (EFLA raw keys, DeltaNet L2 keys)
 
     
         self.q_proj = torch.nn.Linear(DIM, DIM, bias=False)
@@ -139,6 +140,8 @@ class LinearAttentionClassifier(torch.nn.Module):
             q_t = F.normalize(q_t, p=2, dim=-1)
 
             if self.method == 'efla':
+                if self.key_norm == 'l2':  # [patch] ablation: EFLA with L2-normalized keys
+                    k_t = F.normalize(k_t, p=2, dim=-1)
                 # k_t can be scaled freely
                 lambda_t = (k_t*k_t).sum(dim=-1,keepdim=True).clamp(min=1e-6)
                 tmp_x = beta_t * lambda_t
@@ -146,7 +149,7 @@ class LinearAttentionClassifier(torch.nn.Module):
                 k_usage = k_t
             elif self.method == 'DeltaNet':
                 
-                k_norm = F.normalize(k_t, p=2, dim=-1)
+                k_norm = k_t if self.key_norm == 'raw' else F.normalize(k_t, p=2, dim=-1)  # [patch] ablation: raw keys
                 alpha_t = beta_t
                 k_usage = k_norm
 
@@ -279,20 +282,23 @@ class StdoutLog:  # [patch]
         print(msg, flush=True)
 
 
-def run_single(method_name, seed, out_dir, rank=0):  # [patch]
+def run_single(method_name, seed, out_dir, rank=0, key_norm='default'):  # [patch]
     global CHECKPOINT_DIR
     CHECKPOINT_DIR = out_dir
     log_queue = StdoutLog()
     device = f'cuda:{rank}'
     started_at = time.strftime('%Y-%m-%dT%H:%M:%S%z')
-    print(f"method={method_name} seed={seed} device={device} ({torch.cuda.get_device_name(device)}) "
+    default_keys = 'raw' if method_name == 'efla' else 'l2'
+    keys = default_keys if key_norm == 'default' else key_norm  # key handling actually used
+    suffix = '' if keys == default_keys else f'_{keys}keys'     # only non-default runs get a suffix
+    print(f"method={method_name} keys={keys} seed={seed} device={device} ({torch.cuda.get_device_name(device)}) "
           f"torch={torch.__version__} out_dir={out_dir}", flush=True)
 
     seed_everything(seed)
 
     train_loader, test_loader = get_mnist_data()
 
-    model = LinearAttentionClassifier(method_name).to(device)
+    model = LinearAttentionClassifier(method_name, key_norm=key_norm).to(device)
 
     t0 = time.time()
     loss_curve = train_phase(model, train_loader, method_name.upper(), device, log_queue)
@@ -301,10 +307,12 @@ def run_single(method_name, seed, out_dir, rank=0):  # [patch]
     test_results = test_phases_all(model, test_loader, device, log_queue)
     torch.cuda.synchronize(device)
     t2 = time.time()
-    save_checkpoint(method_name, rank, model, extra={'seed': seed}, tag=f"seed{seed}")
+    ckpt_tag = f"seed{seed}" if not suffix else f"{keys}keys_seed{seed}"
+    save_checkpoint(method_name, rank, model, extra={'seed': seed, 'keys': keys}, tag=ckpt_tag)
 
     result = {
         'method': method_name,
+        'keys': keys,
         'seed': seed,
         'upstream_commit': UPSTREAM_COMMIT,
         'config': {'batch_size': BATCH_SIZE, 'dim': DIM, 'lr': LR, 'seq_len': SEQ_LEN},
@@ -322,7 +330,7 @@ def run_single(method_name, seed, out_dir, rank=0):  # [patch]
         'started_at': started_at,
         'finished_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
     }
-    out_path = os.path.join(out_dir, f"{method_name.lower()}_seed{seed}.json")
+    out_path = os.path.join(out_dir, f"{method_name.lower()}{suffix}_seed{seed}.json")
     with open(out_path + '.tmp', 'w') as f:
         json.dump(result, f, indent=1)
     os.replace(out_path + '.tmp', out_path)
@@ -340,8 +348,11 @@ if __name__ == '__main__':  # [patch]
     parser.add_argument('--seed', required=True, type=int)
     parser.add_argument('--out-dir', default='runs',
                         help="where the JSON result and the checkpoint go (default: runs)")
+    parser.add_argument('--key-norm', default='default', choices=['default', 'l2', 'raw'],
+                        help="ablation only: key handling in the recurrence. 'default' = upstream "
+                             "(EFLA raw keys, DeltaNet L2-normalized keys)")
     args = parser.parse_args()
 
     os.makedirs('./data', exist_ok=True)
     os.makedirs(args.out_dir, exist_ok=True)
-    run_single(args.method, args.seed, args.out_dir)
+    run_single(args.method, args.seed, args.out_dir, key_norm=args.key_norm)
