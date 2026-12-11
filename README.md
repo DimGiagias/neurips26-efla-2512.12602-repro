@@ -56,6 +56,8 @@ versions, so results are not expected to match bit for bit.
 | `authors-seeds` | DeltaNet 43, EFLA 44 | The authors' own configuration (upstream seeds = 42 + GPU index) | No |
 | `matched-seeds` | 0, 1, 2, 3, 4 for both methods | Decides the verdict | Yes |
 | `swapped-keys` | 0, 1, 2: EFLA with L2-normalized keys, DeltaNet with raw keys | Ablation: is it the EFLA update or the raw keys that gives the robustness? | No, reported separately |
+| `matched-seeds-posthoc` | 5–9 for both methods | Post-hoc check: are the 5-seed gaps and spreads representative? | No, post hoc (see below) |
+| `authors-seeds-swap` | EFLA 43, DeltaNet 44 | With `authors-seeds`, gives same-seed pairs at the authors' two seeds | No, post hoc (see below) |
 
 Both methods build the same parameters in the same order and differ only in the recurrent update. With the same
 seed they therefore start from identical weights and see the same training batches.
@@ -94,6 +96,44 @@ Also reported, but these do not change the verdict:
   accuracies.
 
 The same rule is written in machine-readable form in [`results.json`](results.json).
+
+## Post-hoc extension (registered 2026-12-11, after the `matched-seeds` and `swapped-keys` results, before these runs)
+
+After seeing the `matched-seeds` results we decided to run more seeds. These runs are **post hoc** and **do not
+change the verdict**, which stays tied to seeds 0–4 as registered above.
+
+| Name | Seeds | Runs |
+|---|---|---|
+| `matched-seeds-posthoc` | 5–9, both methods, same settings as `matched-seeds` (amended, see below) | 10 |
+| `authors-seeds-swap` | EFLA 43, DeltaNet 44 | 2 |
+
+Why:
+
+- The 5-seed result leans on two outlying seeds. EFLA seed 3 is not robust, and DeltaNet seed 2 collapses under
+  intensity scaling. A standard deviation estimated from 5 values is itself uncertain, and the verdict rule's
+  spread condition depends directly on it. More seeds show whether our mean gaps and spreads are representative.
+- More seeds cannot make the spread smaller. The SD measures how much single runs differ from each other, and that
+  does not shrink as the number of seeds grows. Only the uncertainty of the estimates shrinks.
+- Together with `authors-seeds` (DeltaNet 43, EFLA 44), `authors-seeds-swap` gives same-seed EFLA-vs-DeltaNet pairs
+  at the authors' own two seeds. This shows whether the paper's single run per method was a typical draw.
+
+What we will report (fixed now, before the runs):
+
+1. The verdict-rule statistics (mean gap, per-method SD, both pass conditions) at the same 9 decision points, for
+   seeds 0–9 pooled (n = 10) and for seeds 5–9 alone (n = 5). The alternative readings of the criterion that
+   we report next to the verdict are also computed for n = 10.
+2. For seeds 43 and 44: EFLA and DeltaNet accuracy, and the gap, at clean, ×3, ×10 and noise 0.2.
+3. If the pooled result disagrees with the registered verdict at any decision point, the verdict section says so
+   and shows both. The registered verdict is not replaced.
+4. Same run rules as `matched-seeds`. No seeds are added, dropped or replaced after seeing these results. A run
+   that crashes is rerun once with the same seed, and both attempts stay in `logs/`.
+
+**Amendment (2026-12-11, 14:20, after launch).** This note first said seeds 5–14 and counted them as 10 runs. That
+was a counting mistake: seeds 5–14 for both methods is 20 runs, about 4 hours. Once we noticed, we cut the
+extension to seeds 5–9, which is the 10 runs the table now shows. The decision was about run time only. At that
+point `authors-seeds-swap` and seed 5 of both methods had finished, but no post-hoc accuracies had been looked at.
+The job queue was paused at 15:13:51, right after DeltaNet seed 9 started, so no seed 10–14 run was started. The
+runs already under way finished normally. Each of these steps is logged in `logs/matched-seeds-posthoc/driver.log`.
 
 ## Environment
 
