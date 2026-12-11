@@ -1,0 +1,28 @@
+Resolved 43 packages in 1ms
+Checked 42 packages in 0.14ms
+2026-12-11T13:50:38+02:00 baseline GPU memory: 1829 MiB, 16311 MiB
+2026-12-11T13:50:38+02:00 matched-seeds-posthoc start
+2026-12-11T13:50:38+02:00 START efla seed=5 attempt=1
+2026-12-11T13:50:38+02:00 START DeltaNet seed=5 attempt=1
+2026-12-11T14:09:21+02:00 END   DeltaNet seed=5 attempt=1 exit=0 wall_clock_s=1123
+2026-12-11T14:09:21+02:00 START efla seed=6 attempt=1
+2026-12-11T14:15:18+02:00 END   efla seed=5 attempt=1 exit=0 wall_clock_s=1480
+2026-12-11T14:15:18+02:00 START DeltaNet seed=6 attempt=1
+2026-12-11T14:20:07+02:00 NOTE user decision: stop after seed 9, seeds 10-14 dropped. Watcher will pause the job queue (xargs pid 683) once DeltaNet seed 9 has started; runs already started finish normally.
+2026-12-11T14:32:09+02:00 END   DeltaNet seed=6 attempt=1 exit=0 wall_clock_s=1011
+2026-12-11T14:32:09+02:00 START efla seed=7 attempt=1
+2026-12-11T14:32:15+02:00 END   efla seed=6 attempt=1 exit=0 wall_clock_s=1374
+2026-12-11T14:32:15+02:00 START DeltaNet seed=7 attempt=1
+2026-12-11T14:51:05+02:00 END   DeltaNet seed=7 attempt=1 exit=0 wall_clock_s=1130
+2026-12-11T14:51:05+02:00 START efla seed=8 attempt=1
+2026-12-11T14:56:37+02:00 END   efla seed=7 attempt=1 exit=0 wall_clock_s=1468
+2026-12-11T14:56:37+02:00 START DeltaNet seed=8 attempt=1
+2026-12-11T15:13:48+02:00 END   DeltaNet seed=8 attempt=1 exit=0 wall_clock_s=1031
+2026-12-11T15:13:48+02:00 START efla seed=9 attempt=1
+2026-12-11T15:13:51+02:00 END   efla seed=8 attempt=1 exit=0 wall_clock_s=1366
+2026-12-11T15:13:51+02:00 START DeltaNet seed=9 attempt=1
+2026-12-11T15:13:51+02:00 WATCHER: job queue paused right after DeltaNet seed 9 started; no further runs will start
+2026-12-11T15:32:36+02:00 END   DeltaNet seed=9 attempt=1 exit=0 wall_clock_s=1125
+2026-12-11T15:35:33+02:00 END   efla seed=9 attempt=1 exit=0 wall_clock_s=1305
+2026-12-11T15:35:42+02:00 WATCHER: all started runs have finished; stopping the paused job queue
+2026-12-11T15:35:42+02:00 matched-seeds-posthoc end | xargs_exit=137 (0 = all runs succeeded) | wall_clock_s=6304

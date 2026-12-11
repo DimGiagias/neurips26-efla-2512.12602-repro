@@ -1,0 +1,9 @@
+Resolved 43 packages in 1ms
+Checked 42 packages in 0.15ms
+2026-12-11T13:29:04+02:00 baseline GPU memory: 1255 MiB, 16311 MiB
+2026-12-11T13:29:04+02:00 authors-seeds-swap start
+2026-12-11T13:29:04+02:00 START efla seed=43 attempt=1
+2026-12-11T13:29:04+02:00 START DeltaNet seed=44 attempt=1
+2026-12-11T13:48:00+02:00 END   DeltaNet seed=44 attempt=1 exit=0 wall_clock_s=1136
+2026-12-11T13:50:38+02:00 END   efla seed=43 attempt=1 exit=0 wall_clock_s=1294
+2026-12-11T13:50:38+02:00 authors-seeds-swap end | xargs_exit=0 (0 = all runs succeeded) | wall_clock_s=1294
