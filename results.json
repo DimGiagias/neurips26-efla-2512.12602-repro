@@ -9,8 +9,18 @@
   "falsification_criterion": "With matched architecture, training and learning rate, EFLA's accuracy under intensity scaling (scale >= 3) or Gaussian noise (std 0.2) is not at least ~15 points higher than DeltaNet's when averaged over several seeds, or the gap is within seed-to-seed spread.",
   "reported": {
     "note": "Approximate test accuracies (%) from the claim, read from Figure 1; one run per method.",
-    "efla": {"clean": 92, "intensity_x3": 58, "intensity_x10": 45, "noise_0.2": 59},
-    "deltanet": {"clean": 92, "intensity_x3": 23, "intensity_x10": 20, "noise_0.2": 19}
+    "efla": {
+      "clean": 92,
+      "intensity_x3": 58,
+      "intensity_x10": 45,
+      "noise_0.2": 59
+    },
+    "deltanet": {
+      "clean": 92,
+      "intensity_x3": 23,
+      "intensity_x10": 20,
+      "noise_0.2": 19
+    }
   },
   "verdict_rule": {
     "registered": "2026-12-11, before the matched-seeds runs",
@@ -21,19 +31,867 @@
     "point_passes_if": "mean_gap >= 15.0 and mean_gap > 2 * max(sd_efla, sd_deltanet)",
     "supported_if": "every decision point passes",
     "falsified_if": "any decision point fails (the failing points are listed)",
-    "secondary_not_deciding": [
-      "consistency with reported values (clean, intensity_x3, intensity_x10, noise_0.2 for both methods): consistent if |reported - mean| <= max(5, 2 * sd)",
-      "determinism: efla seed 0 in matched-seeds vs the smoke run"
-    ]
+    "secondary_not_deciding": ["consistency with reported values (clean, intensity_x3, intensity_x10, noise_0.2 for both methods): consistent if |reported - mean| <= max(5, 2 * sd)", "determinism: efla seed 0 in matched-seeds vs the smoke run"]
   },
   "tolerance": {
     "min_mean_gap_pp": 15.0,
     "gap_must_exceed_sd_multiple": 2.0,
     "reported_value_consistency_pp": "max(5, 2 * sd)"
   },
-  "measured": null,
-  "verdict": null,
-  "entrypoint": null,
-  "hardware": "NVIDIA GeForce RTX 5060 Ti 16 GB (driver 610.57), WSL2 Ubuntu 26.04, Python 3.12.16, torch 2.11.0+cu128",
-  "runtime_min": null
+  "measured": {
+    "note": "Test accuracy (%). Decides the verdict: matched-seeds, seeds 0-4, mean and sample SD.",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.11.0+cu128",
+    "efla": {
+      "clean": {
+        "mean": 92.45,
+        "sd": 0.84,
+        "per_seed": [92.73, 91.72, 92.06, 91.95, 93.79],
+        "consistent_with_reported": true,
+        "tolerance": 5.0
+      },
+      "intensity_x3": {
+        "mean": 60.9,
+        "sd": 18.83,
+        "per_seed": [74.33, 69.59, 61.43, 28.3, 70.85],
+        "consistent_with_reported": true,
+        "tolerance": 37.66
+      },
+      "intensity_x10": {
+        "mean": 41.32,
+        "sd": 11.28,
+        "per_seed": [51.64, 31.99, 53.21, 28.13, 41.65],
+        "consistent_with_reported": true,
+        "tolerance": 22.56
+      },
+      "noise_0.2": {
+        "mean": 53.79,
+        "sd": 23.02,
+        "per_seed": [79.76, 67.67, 42.44, 20.59, 58.5],
+        "consistent_with_reported": true,
+        "tolerance": 46.05
+      }
+    },
+    "deltanet": {
+      "clean": {
+        "mean": 92.32,
+        "sd": 0.66,
+        "per_seed": [92.3, 92.43, 92.5, 91.28, 93.1],
+        "consistent_with_reported": true,
+        "tolerance": 5.0
+      },
+      "intensity_x3": {
+        "mean": 37.61,
+        "sd": 15.42,
+        "per_seed": [52.01, 35.65, 12.13, 42.57, 45.71],
+        "consistent_with_reported": true,
+        "tolerance": 30.83
+      },
+      "intensity_x10": {
+        "mean": 29.2,
+        "sd": 9.37,
+        "per_seed": [31.85, 34.19, 13.0, 36.68, 30.29],
+        "consistent_with_reported": true,
+        "tolerance": 18.75
+      },
+      "noise_0.2": {
+        "mean": 20.92,
+        "sd": 3.07,
+        "per_seed": [18.68, 22.09, 22.16, 24.68, 16.97],
+        "consistent_with_reported": true,
+        "tolerance": 6.14
+      }
+    },
+    "authors_seeds": {
+      "deltanet_seed43": {
+        "clean": 91.49,
+        "intensity_x3": 18.79,
+        "intensity_x10": 16.39,
+        "noise_0.2": 18.24
+      },
+      "efla_seed44": {
+        "clean": 91.65,
+        "intensity_x3": 57.7,
+        "intensity_x10": 44.88,
+        "noise_0.2": 58.67
+      },
+      "within_5pp_of_reported": true
+    },
+    "decision_points": {
+      "intensity_x3": {
+        "n": 5,
+        "efla_mean": 60.9,
+        "efla_sd": 18.83,
+        "deltanet_mean": 37.61,
+        "deltanet_sd": 15.42,
+        "gap_per_seed": [22.32, 33.94, 49.3, -14.27, 25.14],
+        "mean_gap": 23.29,
+        "max_sd": 18.83,
+        "two_max_sd": 37.66,
+        "gap_ci95_paired_t": [-5.87, 52.44],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": true,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x4": {
+        "n": 5,
+        "efla_mean": 54.39,
+        "efla_sd": 15.1,
+        "deltanet_mean": 34.12,
+        "deltanet_sd": 13.68,
+        "gap_per_seed": [19.27, 22.77, 49.49, -6.72, 16.55],
+        "mean_gap": 20.27,
+        "max_sd": 15.1,
+        "two_max_sd": 30.19,
+        "gap_ci95_paired_t": [-4.59, 45.13],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": true,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x5": {
+        "n": 5,
+        "efla_mean": 50.07,
+        "efla_sd": 13.4,
+        "deltanet_mean": 32.65,
+        "deltanet_sd": 12.51,
+        "gap_per_seed": [17.17, 13.54, 48.6, -4.92, 12.71],
+        "mean_gap": 17.42,
+        "max_sd": 13.4,
+        "two_max_sd": 26.81,
+        "gap_ci95_paired_t": [-6.69, 41.53],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": true,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x6": {
+        "n": 5,
+        "efla_mean": 47.18,
+        "efla_sd": 12.66,
+        "deltanet_mean": 31.73,
+        "deltanet_sd": 11.51,
+        "gap_per_seed": [16.64, 6.98, 47.12, -4.79, 11.34],
+        "mean_gap": 15.46,
+        "max_sd": 12.66,
+        "two_max_sd": 25.32,
+        "gap_ci95_paired_t": [-8.61, 39.52],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": true,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x7": {
+        "n": 5,
+        "efla_mean": 45.03,
+        "efla_sd": 11.99,
+        "deltanet_mean": 31.0,
+        "deltanet_sd": 10.65,
+        "gap_per_seed": [17.05, 3.01, 45.06, -5.73, 10.76],
+        "mean_gap": 14.03,
+        "max_sd": 11.99,
+        "two_max_sd": 23.98,
+        "gap_ci95_paired_t": [-9.97, 38.03],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": false,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x8": {
+        "n": 5,
+        "efla_mean": 43.43,
+        "efla_sd": 11.52,
+        "deltanet_mean": 30.29,
+        "deltanet_sd": 10.04,
+        "gap_per_seed": [17.91, 0.35, 43.17, -6.32, 10.59],
+        "mean_gap": 13.14,
+        "max_sd": 11.52,
+        "two_max_sd": 23.04,
+        "gap_ci95_paired_t": [-10.69, 36.97],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": false,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x9": {
+        "n": 5,
+        "efla_mean": 42.2,
+        "efla_sd": 11.27,
+        "deltanet_mean": 29.8,
+        "deltanet_sd": 9.64,
+        "gap_per_seed": [18.58, -1.43, 41.32, -7.48, 11.04],
+        "mean_gap": 12.41,
+        "max_sd": 11.27,
+        "two_max_sd": 22.53,
+        "gap_ci95_paired_t": [-11.34, 36.15],
+        "efla_ahead_seeds": 3,
+        "gap_ge_15": false,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "intensity_x10": {
+        "n": 5,
+        "efla_mean": 41.32,
+        "efla_sd": 11.28,
+        "deltanet_mean": 29.2,
+        "deltanet_sd": 9.37,
+        "gap_per_seed": [19.79, -2.2, 40.21, -8.55, 11.36],
+        "mean_gap": 12.12,
+        "max_sd": 11.28,
+        "two_max_sd": 22.56,
+        "gap_ci95_paired_t": [-11.77, 36.01],
+        "efla_ahead_seeds": 3,
+        "gap_ge_15": false,
+        "gap_gt_spread": false,
+        "passes": false
+      },
+      "noise_0.2": {
+        "n": 5,
+        "efla_mean": 53.79,
+        "efla_sd": 23.02,
+        "deltanet_mean": 20.92,
+        "deltanet_sd": 3.07,
+        "gap_per_seed": [61.08, 45.58, 20.28, -4.09, 41.53],
+        "mean_gap": 32.88,
+        "max_sd": 23.02,
+        "two_max_sd": 46.05,
+        "gap_ci95_paired_t": [1.48, 64.27],
+        "efla_ahead_seeds": 4,
+        "gap_ge_15": true,
+        "gap_gt_spread": false,
+        "passes": false
+      }
+    },
+    "determinism_smoke_vs_matched_efla_seed0": true,
+    "sensitivity_seeds_0_4_not_deciding": [
+      {
+        "reading": "registered",
+        "label": "Registered: gap ≥ 15 and gap > 2 × larger SD, at ×3–×10 and noise 0.2",
+        "points_used": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+        "passes": {
+          "x3": false,
+          "x4": false,
+          "x5": false,
+          "x6": false,
+          "x7": false,
+          "x8": false,
+          "x9": false,
+          "x10": false,
+          "noise0.2": false
+        },
+        "failing": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+        "result": "falsified"
+      },
+      {
+        "reading": "one_sd",
+        "label": "Spread = 1 × larger SD instead of 2",
+        "points_used": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+        "passes": {
+          "x3": true,
+          "x4": true,
+          "x5": true,
+          "x6": true,
+          "x7": false,
+          "x8": false,
+          "x9": false,
+          "x10": false,
+          "noise0.2": true
+        },
+        "failing": ["x7", "x8", "x9", "x10"],
+        "result": "falsified"
+      },
+      {
+        "reading": "paired_t",
+        "label": "Spread = paired t-test: gap ≥ 15 and the 95% CI of the mean gap excludes 0",
+        "points_used": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+        "passes": {
+          "x3": false,
+          "x4": false,
+          "x5": false,
+          "x6": false,
+          "x7": false,
+          "x8": false,
+          "x9": false,
+          "x10": false,
+          "noise0.2": true
+        },
+        "failing": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"],
+        "result": "falsified"
+      },
+      {
+        "reading": "most_generous",
+        "label": "Most generous: 1 × SD, only ×3, ×10 and noise 0.2, \"~15\" read as ≥ 12",
+        "points_used": ["x3", "x10", "noise0.2"],
+        "passes": {
+          "x3": true,
+          "x10": true,
+          "noise0.2": true
+        },
+        "failing": [],
+        "result": "supported"
+      }
+    ],
+    "posthoc_not_deciding": {
+      "note": "Registered 2026-12-11 after the matched-seeds results, amended to seeds 5-9 (see README). Does not change the verdict.",
+      "seeds_5_9": {
+        "intensity_x3": {
+          "n": 5,
+          "efla_mean": 67.41,
+          "efla_sd": 8.17,
+          "deltanet_mean": 55.41,
+          "deltanet_sd": 22.56,
+          "gap_per_seed": [14.25, 40.77, -29.87, 31.36, 3.47],
+          "mean_gap": 12.0,
+          "max_sd": 22.56,
+          "two_max_sd": 45.13,
+          "gap_ci95_paired_t": [-22.2, 46.19],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x4": {
+          "n": 5,
+          "efla_mean": 58.43,
+          "efla_sd": 7.79,
+          "deltanet_mean": 48.28,
+          "deltanet_sd": 24.39,
+          "gap_per_seed": [12.94, 36.28, -40.49, 31.65, 10.37],
+          "mean_gap": 10.15,
+          "max_sd": 24.39,
+          "two_max_sd": 48.77,
+          "gap_ci95_paired_t": [-27.7, 48.0],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x5": {
+          "n": 5,
+          "efla_mean": 52.29,
+          "efla_sd": 8.17,
+          "deltanet_mean": 44.86,
+          "deltanet_sd": 25.24,
+          "gap_per_seed": [11.92, 30.6, -48.13, 29.31, 13.47],
+          "mean_gap": 7.43,
+          "max_sd": 25.24,
+          "two_max_sd": 50.48,
+          "gap_ci95_paired_t": [-32.6, 47.47],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x6": {
+          "n": 5,
+          "efla_mean": 48.21,
+          "efla_sd": 8.82,
+          "deltanet_mean": 42.82,
+          "deltanet_sd": 25.83,
+          "gap_per_seed": [10.4, 26.06, -52.88, 28.12, 15.22],
+          "mean_gap": 5.38,
+          "max_sd": 25.83,
+          "two_max_sd": 51.66,
+          "gap_ci95_paired_t": [-36.08, 46.85],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x7": {
+          "n": 5,
+          "efla_mean": 45.22,
+          "efla_sd": 9.43,
+          "deltanet_mean": 41.39,
+          "deltanet_sd": 26.18,
+          "gap_per_seed": [9.16, 22.24, -55.92, 26.93, 16.71],
+          "mean_gap": 3.82,
+          "max_sd": 26.18,
+          "two_max_sd": 52.37,
+          "gap_ci95_paired_t": [-38.45, 46.1],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x8": {
+          "n": 5,
+          "efla_mean": 43.03,
+          "efla_sd": 9.66,
+          "deltanet_mean": 40.26,
+          "deltanet_sd": 26.51,
+          "gap_per_seed": [8.36, 19.86, -57.86, 26.21, 17.28],
+          "mean_gap": 2.77,
+          "max_sd": 26.51,
+          "two_max_sd": 53.02,
+          "gap_ci95_paired_t": [-40.06, 45.6],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x9": {
+          "n": 5,
+          "efla_mean": 41.53,
+          "efla_sd": 9.86,
+          "deltanet_mean": 39.17,
+          "deltanet_sd": 26.91,
+          "gap_per_seed": [8.15, 17.96, -58.94, 26.7, 17.91],
+          "mean_gap": 2.36,
+          "max_sd": 26.91,
+          "two_max_sd": 53.83,
+          "gap_ci95_paired_t": [-40.96, 45.68],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x10": {
+          "n": 5,
+          "efla_mean": 40.45,
+          "efla_sd": 9.99,
+          "deltanet_mean": 38.23,
+          "deltanet_sd": 27.19,
+          "gap_per_seed": [7.58, 16.83, -59.39, 26.94, 19.16],
+          "mean_gap": 2.22,
+          "max_sd": 27.19,
+          "two_max_sd": 54.39,
+          "gap_ci95_paired_t": [-41.39, 45.84],
+          "efla_ahead_seeds": 4,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "noise_0.2": {
+          "n": 5,
+          "efla_mean": 58.89,
+          "efla_sd": 18.08,
+          "deltanet_mean": 22.83,
+          "deltanet_sd": 7.48,
+          "gap_per_seed": [47.24, 42.39, 37.45, 35.28, 17.94],
+          "mean_gap": 36.06,
+          "max_sd": 18.08,
+          "two_max_sd": 36.16,
+          "gap_ci95_paired_t": [22.23, 49.89],
+          "efla_ahead_seeds": 5,
+          "gap_ge_15": true,
+          "gap_gt_spread": false,
+          "passes": false
+        }
+      },
+      "seeds_0_9_pooled": {
+        "intensity_x3": {
+          "n": 10,
+          "efla_mean": 64.15,
+          "efla_sd": 14.1,
+          "deltanet_mean": 46.51,
+          "deltanet_sd": 20.49,
+          "gap_per_seed": [22.32, 33.94, 49.3, -14.27, 25.14, 14.25, 40.77, -29.87, 31.36, 3.47],
+          "mean_gap": 17.64,
+          "max_sd": 20.49,
+          "two_max_sd": 40.98,
+          "gap_ci95_paired_t": [-0.14, 35.42],
+          "efla_ahead_seeds": 8,
+          "gap_ge_15": true,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x4": {
+          "n": 10,
+          "efla_mean": 56.41,
+          "efla_sd": 11.52,
+          "deltanet_mean": 41.2,
+          "deltanet_sd": 20.08,
+          "gap_per_seed": [19.27, 22.77, 49.49, -6.72, 16.55, 12.94, 36.28, -40.49, 31.65, 10.37],
+          "mean_gap": 15.21,
+          "max_sd": 20.08,
+          "two_max_sd": 40.16,
+          "gap_ci95_paired_t": [-2.6, 33.02],
+          "efla_ahead_seeds": 8,
+          "gap_ge_15": true,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x5": {
+          "n": 10,
+          "efla_mean": 51.18,
+          "efla_sd": 10.53,
+          "deltanet_mean": 38.76,
+          "deltanet_sd": 19.85,
+          "gap_per_seed": [17.17, 13.54, 48.6, -4.92, 12.71, 11.92, 30.6, -48.13, 29.31, 13.47],
+          "mean_gap": 12.43,
+          "max_sd": 19.85,
+          "two_max_sd": 39.7,
+          "gap_ci95_paired_t": [-5.92, 30.77],
+          "efla_ahead_seeds": 8,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x6": {
+          "n": 10,
+          "efla_mean": 47.7,
+          "efla_sd": 10.3,
+          "deltanet_mean": 37.27,
+          "deltanet_sd": 19.74,
+          "gap_per_seed": [16.64, 6.98, 47.12, -4.79, 11.34, 10.4, 26.06, -52.88, 28.12, 15.22],
+          "mean_gap": 10.42,
+          "max_sd": 19.74,
+          "two_max_sd": 39.48,
+          "gap_ci95_paired_t": [-8.38, 29.22],
+          "efla_ahead_seeds": 8,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x7": {
+          "n": 10,
+          "efla_mean": 45.12,
+          "efla_sd": 10.17,
+          "deltanet_mean": 36.2,
+          "deltanet_sd": 19.63,
+          "gap_per_seed": [17.05, 3.01, 45.06, -5.73, 10.76, 9.16, 22.24, -55.92, 26.93, 16.71],
+          "mean_gap": 8.93,
+          "max_sd": 19.63,
+          "two_max_sd": 39.25,
+          "gap_ci95_paired_t": [-10.14, 27.99],
+          "efla_ahead_seeds": 8,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x8": {
+          "n": 10,
+          "efla_mean": 43.23,
+          "efla_sd": 10.02,
+          "deltanet_mean": 35.28,
+          "deltanet_sd": 19.62,
+          "gap_per_seed": [17.91, 0.35, 43.17, -6.32, 10.59, 8.36, 19.86, -57.86, 26.21, 17.28],
+          "mean_gap": 7.95,
+          "max_sd": 19.62,
+          "two_max_sd": 39.23,
+          "gap_ci95_paired_t": [-11.27, 27.18],
+          "efla_ahead_seeds": 8,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x9": {
+          "n": 10,
+          "efla_mean": 41.86,
+          "efla_sd": 9.99,
+          "deltanet_mean": 34.48,
+          "deltanet_sd": 19.69,
+          "gap_per_seed": [18.58, -1.43, 41.32, -7.48, 11.04, 8.15, 17.96, -58.94, 26.7, 17.91],
+          "mean_gap": 7.38,
+          "max_sd": 19.69,
+          "two_max_sd": 39.38,
+          "gap_ci95_paired_t": [-11.97, 26.73],
+          "efla_ahead_seeds": 7,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "intensity_x10": {
+          "n": 10,
+          "efla_mean": 40.89,
+          "efla_sd": 10.06,
+          "deltanet_mean": 33.72,
+          "deltanet_sd": 19.76,
+          "gap_per_seed": [19.79, -2.2, 40.21, -8.55, 11.36, 7.58, 16.83, -59.39, 26.94, 19.16],
+          "mean_gap": 7.17,
+          "max_sd": 19.76,
+          "two_max_sd": 39.51,
+          "gap_ci95_paired_t": [-12.29, 26.64],
+          "efla_ahead_seeds": 7,
+          "gap_ge_15": false,
+          "gap_gt_spread": false,
+          "passes": false
+        },
+        "noise_0.2": {
+          "n": 10,
+          "efla_mean": 56.34,
+          "efla_sd": 19.7,
+          "deltanet_mean": 21.88,
+          "deltanet_sd": 5.48,
+          "gap_per_seed": [61.08, 45.58, 20.28, -4.09, 41.53, 47.24, 42.39, 37.45, 35.28, 17.94],
+          "mean_gap": 34.47,
+          "max_sd": 19.7,
+          "two_max_sd": 39.4,
+          "gap_ci95_paired_t": [21.24, 47.7],
+          "efla_ahead_seeds": 9,
+          "gap_ge_15": true,
+          "gap_gt_spread": false,
+          "passes": false
+        }
+      },
+      "seeds_0_9_pooled_result": "falsified",
+      "points_disagreeing_with_registered_result": [],
+      "sensitivity_seeds_0_9": [
+        {
+          "reading": "registered",
+          "label": "Registered: gap ≥ 15 and gap > 2 × larger SD, at ×3–×10 and noise 0.2",
+          "points_used": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+          "passes": {
+            "x3": false,
+            "x4": false,
+            "x5": false,
+            "x6": false,
+            "x7": false,
+            "x8": false,
+            "x9": false,
+            "x10": false,
+            "noise0.2": false
+          },
+          "failing": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+          "result": "falsified"
+        },
+        {
+          "reading": "one_sd",
+          "label": "Spread = 1 × larger SD instead of 2",
+          "points_used": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+          "passes": {
+            "x3": false,
+            "x4": false,
+            "x5": false,
+            "x6": false,
+            "x7": false,
+            "x8": false,
+            "x9": false,
+            "x10": false,
+            "noise0.2": true
+          },
+          "failing": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"],
+          "result": "falsified"
+        },
+        {
+          "reading": "paired_t",
+          "label": "Spread = paired t-test: gap ≥ 15 and the 95% CI of the mean gap excludes 0",
+          "points_used": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "noise0.2"],
+          "passes": {
+            "x3": false,
+            "x4": false,
+            "x5": false,
+            "x6": false,
+            "x7": false,
+            "x8": false,
+            "x9": false,
+            "x10": false,
+            "noise0.2": true
+          },
+          "failing": ["x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"],
+          "result": "falsified"
+        },
+        {
+          "reading": "most_generous",
+          "label": "Most generous: 1 × SD, only ×3, ×10 and noise 0.2, \"~15\" read as ≥ 12",
+          "points_used": ["x3", "x10", "noise0.2"],
+          "passes": {
+            "x3": false,
+            "x10": false,
+            "noise0.2": true
+          },
+          "failing": ["x3", "x10"],
+          "result": "falsified"
+        }
+      ],
+      "authors_seed_pairs": {
+        "seed_43": {
+          "clean": {
+            "efla": 92.68,
+            "deltanet": 91.49,
+            "gap": 1.19
+          },
+          "intensity_x3": {
+            "efla": 56.76,
+            "deltanet": 18.79,
+            "gap": 37.97
+          },
+          "intensity_x10": {
+            "efla": 42.63,
+            "deltanet": 16.39,
+            "gap": 26.24
+          },
+          "noise_0.2": {
+            "efla": 35.45,
+            "deltanet": 18.24,
+            "gap": 17.21
+          }
+        },
+        "seed_44": {
+          "clean": {
+            "efla": 91.65,
+            "deltanet": 90.9,
+            "gap": 0.75
+          },
+          "intensity_x3": {
+            "efla": 57.7,
+            "deltanet": 72.35,
+            "gap": -14.65
+          },
+          "intensity_x10": {
+            "efla": 44.88,
+            "deltanet": 72.59,
+            "gap": -27.71
+          },
+          "noise_0.2": {
+            "efla": 58.67,
+            "deltanet": 23.27,
+            "gap": 35.4
+          }
+        }
+      }
+    },
+    "swapped_keys_ablation_not_deciding": {
+      "efla_raw": {
+        "clean": {
+          "mean": 92.17,
+          "sd": 0.51
+        },
+        "x3": {
+          "mean": 68.45,
+          "sd": 6.53
+        },
+        "x10": {
+          "mean": 45.61,
+          "sd": 11.82
+        },
+        "noise0.2": {
+          "mean": 63.29,
+          "sd": 19.04
+        },
+        "dropout0.3": {
+          "mean": 85.38,
+          "sd": 0.55
+        },
+        "dropout0.5": {
+          "mean": 71.21,
+          "sd": 0.65
+        }
+      },
+      "efla_l2": {
+        "clean": {
+          "mean": 92.08,
+          "sd": 0.17
+        },
+        "x3": {
+          "mean": 34.95,
+          "sd": 19.41
+        },
+        "x10": {
+          "mean": 28.15,
+          "sd": 12.91
+        },
+        "noise0.2": {
+          "mean": 23.41,
+          "sd": 4.91
+        },
+        "dropout0.3": {
+          "mean": 77.16,
+          "sd": 4.14
+        },
+        "dropout0.5": {
+          "mean": 52.18,
+          "sd": 7.49
+        }
+      },
+      "deltanet_l2": {
+        "clean": {
+          "mean": 92.41,
+          "sd": 0.1
+        },
+        "x3": {
+          "mean": 33.26,
+          "sd": 20.05
+        },
+        "x10": {
+          "mean": 26.35,
+          "sd": 11.62
+        },
+        "noise0.2": {
+          "mean": 20.98,
+          "sd": 1.99
+        },
+        "dropout0.3": {
+          "mean": 79.38,
+          "sd": 4.5
+        },
+        "dropout0.5": {
+          "mean": 56.65,
+          "sd": 7.41
+        }
+      },
+      "deltanet_raw": {
+        "clean": {
+          "mean": 91.88,
+          "sd": 0.19
+        },
+        "x3": {
+          "mean": 9.82,
+          "sd": 0.03
+        },
+        "x10": {
+          "mean": 9.8,
+          "sd": 0.0
+        },
+        "noise0.2": {
+          "mean": 69.58,
+          "sd": 11.37
+        },
+        "dropout0.3": {
+          "mean": 84.71,
+          "sd": 1.72
+        },
+        "dropout0.5": {
+          "mean": 71.62,
+          "sd": 2.46
+        }
+      },
+      "seeds": [0, 1, 2]
+    },
+    "quick_check": {
+      "deltanet": {
+        "file": "deltanet_seed43.json",
+        "identical_to_authors_seeds": true,
+        "max_abs_acc_diff_pp": 0.0,
+        "device": "NVIDIA GeForce RTX 5060 Ti",
+        "torch": "2.11.0+cu128",
+        "finished_at": "2026-12-11T16:18:17+0200",
+        "values": {
+          "clean": 91.49,
+          "x3": 18.79,
+          "x10": 16.39,
+          "noise0.2": 18.24
+        }
+      },
+      "efla": {
+        "file": "efla_seed44.json",
+        "identical_to_authors_seeds": true,
+        "max_abs_acc_diff_pp": 0.0,
+        "device": "NVIDIA GeForce RTX 5060 Ti",
+        "torch": "2.11.0+cu128",
+        "finished_at": "2026-12-11T16:21:14+0200",
+        "values": {
+          "clean": 91.65,
+          "x3": 57.7,
+          "x10": 44.88,
+          "noise0.2": 58.67
+        }
+      }
+    }
+  },
+  "verdict": {
+    "result": "falsified",
+    "failing_points": ["intensity_x3", "intensity_x4", "intensity_x5", "intensity_x6", "intensity_x7", "intensity_x8", "intensity_x9", "intensity_x10", "noise_0.2"],
+    "reason": "Across 5 matched seeds, 9 of 9 decision points fail. The mean gap is within seed-to-seed spread (not above 2 × the larger SD) at ×3–×10, noise 0.2, and below 15 points at ×7–×10. Mean gaps: 23.3 at ×3, 12.1 at ×10, 32.9 at noise 0.2. The authors' own seeds (DeltaNet 43, EFLA 44) reproduce the paper's Figure 1 values within 5 points.",
+    "rule": "verdict_rule above, registered 2026-12-11 before the matched-seeds runs"
+  },
+  "entrypoint": "bash run.sh full",
+  "entrypoint_quick": "bash run.sh quick",
+  "entrypoint_notes": "run.sh full: all 31 training runs from scratch into rerun/ (the saved runs/ are not touched), then the checkpoint diagnostic and the analysis. run.sh quick (the default): retrains the authors' configuration (DeltaNet seed 43, EFLA seed 44) into runs/quick-check/, compares it with the saved runs/authors-seeds/, then runs the analysis. run.sh analysis: tables, verdict, results.json and plots from the saved runs/, no GPU needed. On Windows: wsl -d Ubuntu -- bash run.sh <mode>.",
+  "hardware": "NVIDIA GeForce RTX 5060 Ti 16 GB, NVIDIA driver 610.88 (Windows 32.0.16.1088), Windows 11 Pro build 26300, WSL 3.0.5.0 (kernel 6.18.58.1-microsoft-standard-WSL2), Ubuntu 26.04.1 LTS, Python 3.12.16, torch 2.11.0+cu128 (CUDA runtime 12.8, cuDNN 9.19.0), uv 0.13.13",
+  "runtime_min": 346,
+  "runtime_min_quick": 21,
+  "runtime_note": "runtime_min is the sum of the measured wall-clock times of the batches as they were run here, 2 runs in parallel on one GPU: smoke 14.5, authors-seeds 25.2, matched-seeds 106.7, swapped-keys 65.7, authors-seeds-swap 21.6, matched-seeds-posthoc 105.1 and the checkpoint diagnostic 7.5 min; the analysis takes under a minute. run.sh full runs the same batches but was not itself run end to end. runtime_min_quick is a measured run of run.sh quick."
 }

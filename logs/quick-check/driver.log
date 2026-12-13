@@ -1,0 +1,7 @@
+2026-12-11T15:59:49+02:00 baseline GPU memory: 1873 MiB, 16311 MiB
+2026-12-11T15:59:49+02:00 quick-check start
+2026-12-11T15:59:49+02:00 START deltanet_seed43 attempt=1
+2026-12-11T15:59:49+02:00 START efla_seed44 attempt=1
+2026-12-11T16:18:17+02:00 END   deltanet_seed43 attempt=1 exit=0 wall_clock_s=1108
+2026-12-11T16:21:14+02:00 END   efla_seed44 attempt=1 exit=0 wall_clock_s=1285
+2026-12-11T16:21:14+02:00 quick-check end | xargs_exit=0 (0 = all runs succeeded) | wall_clock_s=1285

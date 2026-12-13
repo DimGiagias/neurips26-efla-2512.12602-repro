@@ -1,0 +1,6 @@
+# downloaded by mnist.py on the first run (not redistributed here)
+data/
+# output of `bash run.sh full`
+rerun/
+__pycache__/
+.venv/

@@ -11,7 +11,7 @@
 | DeltaNet | intensity ×10 | 20 | 16.4 | 29.2 ± 9.4 | 31.9 / 34.2 / 13.0 / 36.7 / 30.3 | yes (±18.8) |
 | DeltaNet | noise std 0.2 | 19 | 18.2 | 20.9 ± 3.1 | 18.7 / 22.1 / 22.2 / 24.7 / 17.0 | yes (±6.1) |
 
-## Verdict rule on matched-seeds (gap = EFLA − DeltaNet, percentage points)
+## Verdict rule on matched-seeds, seeds 0–4 (gap = EFLA − DeltaNet, percentage points)
 
 | Point | EFLA mean ± SD | DeltaNet mean ± SD | mean gap | 2 × max SD | EFLA ahead | gap ≥ 15 | gap > 2 × max SD | passes |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,84 @@
 | intensity ×10 | 41.3 ± 11.3 | 29.2 ± 9.4 | 12.1 | 22.6 | 3/5 | no | no | **no** |
 | noise std 0.2 | 53.8 ± 23.0 | 20.9 ± 3.1 | 32.9 | 46.0 | 4/5 | yes | no | **no** |
 
-Verdict: **falsified** (failing points: x3, x4, x5, x6, x7, x8, x9, x10, noise0.2)
+Verdict: **falsified** (failing points: ×3–×10, noise 0.2)
 Determinism (EFLA seed 0, smoke vs matched-seeds): identical
 
-Saved plots/figure1_top_row.png and plots/gap_per_seed.png
+## Sensitivity: other readings of the criterion, seeds 0–4 (does not change the verdict)
+
+| Reading | ×3 | ×10 | noise 0.2 | ×4–×9 | Result |
+|---|---|---|---|---|---|
+| **Registered:** gap ≥ 15 and gap > 2 × larger SD, at ×3–×10 and noise 0.2 | fail (gap 23.3, 2 × SD 37.7) | fail (gap 12.1, 2 × SD 22.6) | fail (gap 32.9, 2 × SD 46.0) | fail at ×4–×9 | falsified |
+| Spread = 1 × larger SD instead of 2 | pass (gap 23.3, SD 18.8) | fail (gap 12.1, SD 11.3) | pass (gap 32.9, SD 23.0) | fail at ×7–×9 | **falsified** |
+| Spread = paired t-test: gap ≥ 15 and the 95% CI of the mean gap excludes 0 | fail (gap 23.3, CI -5.9 to 52.4) | fail (gap 12.1, CI -11.8 to 36.0) | pass (gap 32.9, CI 1.5 to 64.3) | fail at ×4–×9 | **falsified** |
+| Most generous: 1 × SD, only ×3, ×10 and noise 0.2, "~15" read as ≥ 12 | pass (gap 23.3, SD 18.8) | pass (gap 12.1, SD 11.3) | pass (gap 32.9, SD 23.0) | not used | **supported** |
+
+## Post hoc: seeds 5–9 alone (does not change the verdict)
+
+| Point | EFLA mean ± SD | DeltaNet mean ± SD | mean gap | 2 × max SD | EFLA ahead | gap ≥ 15 | gap > 2 × max SD | passes |
+|---|---|---|---|---|---|---|---|---|
+| intensity ×3 | 67.4 ± 8.2 | 55.4 ± 22.6 | 12.0 | 45.1 | 4/5 | no | no | **no** |
+| intensity ×4 | 58.4 ± 7.8 | 48.3 ± 24.4 | 10.2 | 48.8 | 4/5 | no | no | **no** |
+| intensity ×5 | 52.3 ± 8.2 | 44.9 ± 25.2 | 7.4 | 50.5 | 4/5 | no | no | **no** |
+| intensity ×6 | 48.2 ± 8.8 | 42.8 ± 25.8 | 5.4 | 51.7 | 4/5 | no | no | **no** |
+| intensity ×7 | 45.2 ± 9.4 | 41.4 ± 26.2 | 3.8 | 52.4 | 4/5 | no | no | **no** |
+| intensity ×8 | 43.0 ± 9.7 | 40.3 ± 26.5 | 2.8 | 53.0 | 4/5 | no | no | **no** |
+| intensity ×9 | 41.5 ± 9.9 | 39.2 ± 26.9 | 2.4 | 53.8 | 4/5 | no | no | **no** |
+| intensity ×10 | 40.5 ± 10.0 | 38.2 ± 27.2 | 2.2 | 54.4 | 4/5 | no | no | **no** |
+| noise std 0.2 | 58.9 ± 18.1 | 22.8 ± 7.5 | 36.1 | 36.2 | 5/5 | yes | no | **no** |
+
+## Post hoc: seeds 0–9 pooled (does not change the verdict)
+
+| Point | EFLA mean ± SD | DeltaNet mean ± SD | mean gap | 2 × max SD | EFLA ahead | gap ≥ 15 | gap > 2 × max SD | passes |
+|---|---|---|---|---|---|---|---|---|
+| intensity ×3 | 64.2 ± 14.1 | 46.5 ± 20.5 | 17.6 | 41.0 | 8/10 | yes | no | **no** |
+| intensity ×4 | 56.4 ± 11.5 | 41.2 ± 20.1 | 15.2 | 40.2 | 8/10 | yes | no | **no** |
+| intensity ×5 | 51.2 ± 10.5 | 38.8 ± 19.9 | 12.4 | 39.7 | 8/10 | no | no | **no** |
+| intensity ×6 | 47.7 ± 10.3 | 37.3 ± 19.7 | 10.4 | 39.5 | 8/10 | no | no | **no** |
+| intensity ×7 | 45.1 ± 10.2 | 36.2 ± 19.6 | 8.9 | 39.2 | 8/10 | no | no | **no** |
+| intensity ×8 | 43.2 ± 10.0 | 35.3 ± 19.6 | 8.0 | 39.2 | 8/10 | no | no | **no** |
+| intensity ×9 | 41.9 ± 10.0 | 34.5 ± 19.7 | 7.4 | 39.4 | 7/10 | no | no | **no** |
+| intensity ×10 | 40.9 ± 10.1 | 33.7 ± 19.8 | 7.2 | 39.5 | 7/10 | no | no | **no** |
+| noise std 0.2 | 56.3 ± 19.7 | 21.9 ± 5.5 | 34.5 | 39.4 | 9/10 | yes | no | **no** |
+
+Pooled seeds 0–9 under the registered rule: falsified; points where it disagrees with the registered result: none
+
+## Sensitivity, seeds 0–9 pooled (post hoc)
+
+| Reading | ×3 | ×10 | noise 0.2 | ×4–×9 | Result |
+|---|---|---|---|---|---|
+| **Registered:** gap ≥ 15 and gap > 2 × larger SD, at ×3–×10 and noise 0.2 | fail (gap 17.6, 2 × SD 41.0) | fail (gap 7.2, 2 × SD 39.5) | fail (gap 34.5, 2 × SD 39.4) | fail at ×4–×9 | falsified |
+| Spread = 1 × larger SD instead of 2 | fail (gap 17.6, SD 20.5) | fail (gap 7.2, SD 19.8) | pass (gap 34.5, SD 19.7) | fail at ×4–×9 | **falsified** |
+| Spread = paired t-test: gap ≥ 15 and the 95% CI of the mean gap excludes 0 | fail (gap 17.6, CI -0.1 to 35.4) | fail (gap 7.2, CI -12.3 to 26.6) | pass (gap 34.5, CI 21.2 to 47.7) | fail at ×4–×9 | **falsified** |
+| Most generous: 1 × SD, only ×3, ×10 and noise 0.2, "~15" read as ≥ 12 | fail (gap 17.6, SD 20.5) | fail (gap 7.2, SD 19.8) | pass (gap 34.5, SD 19.7) | not used | **falsified** |
+
+## Post hoc: same-seed pairs at the authors' seeds (gap = EFLA − DeltaNet)
+
+| Seed | EFLA clean / ×3 / ×10 / noise 0.2 | DeltaNet clean / ×3 / ×10 / noise 0.2 | gap ×3 | gap ×10 | gap noise 0.2 |
+|---|---|---|---|---|---|
+| 43 | 92.7 / 56.8 / 42.6 / 35.5 | 91.5 / 18.8 / 16.4 / 18.2 | +38.0 | +26.2 | +17.2 |
+| 44 | 91.7 / 57.7 / 44.9 / 58.7 | 90.9 / 72.3 / 72.6 / 23.3 | -14.7 | -27.7 | +35.4 |
+
+The paper's Figure 1 pairs DeltaNet seed 43 with EFLA seed 44 (upstream seed = 42 + GPU index).
+
+## Swapped-keys ablation (test accuracy %, mean ± SD over seeds 0–2)
+
+| Variant | clean | ×3 | ×10 | noise 0.2 | dropout 0.3 | dropout 0.5 |
+|---|---|---|---|---|---|---|
+| EFLA, raw keys (default) | 92.2 ± 0.5 | 68.5 ± 6.5 | 45.6 ± 11.8 | 63.3 ± 19.0 | 85.4 ± 0.6 | 71.2 ± 0.7 |
+| EFLA, L2-normalized keys | 92.1 ± 0.2 | 34.9 ± 19.4 | 28.1 ± 12.9 | 23.4 ± 4.9 | 77.2 ± 4.1 | 52.2 ± 7.5 |
+| DeltaNet, L2-normalized keys (default) | 92.4 ± 0.1 | 33.3 ± 20.0 | 26.3 ± 11.6 | 21.0 ± 2.0 | 79.4 ± 4.5 | 56.6 ± 7.4 |
+| DeltaNet, raw keys | 91.9 ± 0.2 | 9.8 ± 0.0 | 9.8 ± 0.0 | 69.6 ± 11.4 | 84.7 ± 1.7 | 71.6 ± 2.5 |
+
+## Quick check (`run.sh quick`): the authors' configuration retrained
+
+| Run | clean | ×3 | ×10 | noise 0.2 | paper (≈) | identical to `authors-seeds` | max |Δ accuracy| |
+|---|---|---|---|---|---|---|---|
+| DeltaNet seed 43 | 91.49 | 18.79 | 16.39 | 18.24 | 92 / 23 / 20 / 19 | yes | 0.00 pp |
+| EFLA seed 44 | 91.65 | 57.70 | 44.88 | 58.67 | 92 / 58 / 45 / 59 | yes | 0.00 pp |
+
+Retrained on NVIDIA GeForce RTX 5060 Ti with torch 2.11.0+cu128. Bit-identical results are only expected on the same GPU type and software stack.
+
+Verdict reason: Across 5 matched seeds, 9 of 9 decision points fail. The mean gap is within seed-to-seed spread (not above 2 × the larger SD) at ×3–×10, noise 0.2, and below 15 points at ×7–×10. Mean gaps: 23.3 at ×3, 12.1 at ×10, 32.9 at noise 0.2. The authors' own seeds (DeltaNet 43, EFLA 44) reproduce the paper's Figure 1 values within 5 points.
+
+Wrote results.json; saved plots/figure1_top_row.png, plots/gap_per_seed.png, plots/ablation_keys.png
