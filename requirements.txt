@@ -1,0 +1,4 @@
+# Dependencies of the Space's Gradio app (app.py). Gradio itself comes from sdk_version in README.md.
+# The experiments use the locked environment in pyproject.toml / uv.lock instead (see README.md).
+matplotlib==3.11.2
+numpy==2.5.5
