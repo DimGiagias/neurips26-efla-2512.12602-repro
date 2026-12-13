@@ -1,22 +1,16 @@
----
-title: EFLA sMNIST reproduction
-emoji: 🔬
-colorFrom: blue
-colorTo: gray
-sdk: gradio
-sdk_version: 6.33.0
-python_version: "3.12"
-app_file: app.py
-pinned: false
-license: cc-by-4.0
-short_description: Reproduction of EFLA's sMNIST robustness claim (Fig. 1)
-tags:
-  - reproducibility
-  - linear-attention
-  - mnist
----
-
 # Reproducing EFLA's sequential-MNIST robustness claim (arXiv 2512.12602)
+
+Code, runs, logs and write-up behind the Hugging Face Space
+[efla-2512-12602-smnist-repro](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro),
+an entry in the NeurIPS 2026 × ML Intern Repro Hackathon (Hugging Face + Gradio).
+
+- **Verdict: falsified** (claim `2512.12602/figure-1`).
+- **Interactive explainer:** the [Space's Gradio app](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro).
+- **Agent trace:** the full Claude Code session, as a [Hub dataset](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro-agent-trace).
+- **Paper:** [arXiv 2512.12602](https://arxiv.org/abs/2512.12602). **Authors' code:** [declare-lab/EFLA](https://github.com/declare-lab/EFLA).
+
+The Space as submitted is commit `ca865fa`. Since then this repository only adds `LICENSE`, `.gitignore` entries and
+this README's header and links; the code, runs, logs and results are unchanged.
 
 ## Overview
 
@@ -30,8 +24,9 @@ authors' seeds we get their numbers within 5 points. Across new seeds, though, D
 brightness it scores anywhere from 12% to 90% depending on the seed, and the paper's DeltaNet run was a weak one.
 EFLA is still ahead on average, but by the pass mark we fixed before the deciding runs, its lead doesn't stand out
 from this seed-to-seed variation at any distortion level. So the claim as stated is **falsified**. EFLA's edge under
-noise comes mostly from leaving its keys unnormalized, not from the new update rule. The Space's app walks through all
-of this step by step.
+noise comes mostly from leaving its keys unnormalized, not from the new update rule. The
+[Space's app](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro) walks through
+all of this step by step.
 
 Claim `2512.12602/figure-1`, from the NeurIPS 2026 ML Intern Reproductions list:
 
@@ -511,7 +506,8 @@ personal data removed, is published as an agent trace:
 | [`diagnose_keys.py`](diagnose_keys.py) | Checkpoint diagnostic for the ablation (read-only) |
 | [`falsify/seed_swap.sh`](falsify/seed_swap.sh) | Falsification check: the authors' two seeds swapped, retrained on the GPU or read from the saved runs (`--no-train`); see [Falsification](#falsification) |
 | [`results.json`](results.json) | Claim, reported values, registered rule, measured values, verdict, entry point, hardware, runtime |
-| [`app.py`](app.py), `requirements.txt` | The Space's Gradio app: an explanation built from the saved results (read-only, CPU only, nothing is trained) |
+| [`app.py`](app.py), `requirements.txt` | The [Space's](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro) Gradio app: an explanation built from the saved results (read-only, CPU only, nothing is trained) |
+| [`LICENSE`](LICENSE) | CC-BY-4.0, see [License](#license) |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Locked environment |
 | `runs/<name>/` | One JSON per run (all sweep accuracies, loss curve, timings, peak memory) and its checkpoint |
 | `logs/<name>/` | One log per run (command, full output, exit code, wall clock), `driver.log` (start, end and exit code of each run) and `nvidia-smi.csv` (GPU memory and utilisation every 2 s) |
@@ -548,3 +544,9 @@ export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/efla-2512.12602"   # optional
 uv sync --locked
 uv run --locked python mnist.py --method efla --seed 0 --out-dir runs/example
 ```
+
+## License
+
+[CC-BY-4.0](LICENSE), the same license as the authors' code. `mnist.py` is a modified copy of their file; see
+[Upstream code](#upstream-code) for the source and [Deviations from upstream](#deviations-from-upstream-mnistpy-changes)
+for every change.

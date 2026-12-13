@@ -4,3 +4,9 @@ data/
 rerun/
 __pycache__/
 .venv/
+# Gradio's local folder (cache, flagged data)
+.gradio/
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
