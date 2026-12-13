@@ -8,6 +8,7 @@ sdk_version: 6.33.0
 python_version: "3.12"
 app_file: app.py
 pinned: false
+license: cc-by-4.0
 short_description: Reproduction of EFLA's sMNIST robustness claim (Fig. 1)
 tags:
   - reproducibility
@@ -59,6 +60,58 @@ intensity ×7–×10 it is also below 15 points (12.1 at ×10).** Five more seed
 - **Why (ablation, 3 seeds).** EFLA's advantage depends on using raw, unnormalized keys. The noise and dropout
   advantages come from the raw keys alone. Robustness to intensity scaling needs raw keys *and* EFLA's bounded
   update. See [Ablation](#ablation-which-ingredient-gives-the-robustness).
+
+## Falsification
+
+**Problem type: the result depends on an unstated choice, the seed.** The authors' `mnist.py` sets the seed from
+the GPU index (42 + rank), so Figure 1 shows a single DeltaNet run with seed 43 and a single EFLA run with seed 44.
+The paper doesn't mention seeds. The seed fixes the initial weights and the order of the training batches; with the
+same seed, both methods start from the same weights and see the same batches.
+
+[`falsify/seed_swap.sh`](falsify/seed_swap.sh) swaps the two seeds, with the same code and settings. It prints
+EFLA's lead at the claim's four points for the paper's pairing, the swapped pairing and the two same-seed pairs,
+next to the paper's values, then a conclusion computed from those numbers.
+
+| Command | Time | What it does |
+|---|---|---|
+| `bash falsify/seed_swap.sh` | 21 min on an RTX 5060 Ti (measured) | Retrains EFLA seed 43 and DeltaNet seed 44 into `runs/seed-swap-check/`, with logs in `logs/seed-swap-check/` in the same format as `run.sh`. Prints the table (also saved as `logs/seed-swap-check/report.log`) and checks whether the retrained runs are bit-identical to the saved `runs/authors-seeds-swap/`. It deletes and rewrites only those two folders. |
+| `bash falsify/seed_swap.sh --no-train` | under 1 s, CPU only | The same table and conclusion from the saved runs, using only Python's standard library. Writes nothing. |
+
+The GPU mode needs the same setup as `run.sh` (Linux x86_64, an NVIDIA GPU, uv); `--no-train` needs only Python 3.
+On Windows, run either inside WSL2, e.g. `wsl -d Ubuntu -- bash falsify/seed_swap.sh --no-train`.
+
+Expected output of the GPU mode (`logs/seed-swap-check/report.log`). `--no-train` prints the same table and
+conclusion; only the line naming the source folder differs, and the bit-identity check at the end is left out.
+
+```text
+| Pairing                                 | clean               | ×3                   | ×10                  | noise 0.2            |
+|-----------------------------------------|---------------------|----------------------|----------------------|----------------------|
+| Paper, Figure 1 (≈, one run per method) | +0 (92 vs 92)       | +35 (58 vs 23)       | +25 (45 vs 20)       | +40 (59 vs 19)       |
+| Paper's pairing: EFLA 44 vs DeltaNet 43 | +0.2 (91.7 vs 91.5) | +38.9 (57.7 vs 18.8) | +28.5 (44.9 vs 16.4) | +40.4 (58.7 vs 18.2) |
+| Swapped: EFLA 43 vs DeltaNet 44         | +1.8 (92.7 vs 90.9) | -15.6 (56.8 vs 72.3) | -30.0 (42.6 vs 72.6) | +12.2 (35.5 vs 23.3) |
+| Same seed 43: EFLA 43 vs DeltaNet 43    | +1.2 (92.7 vs 91.5) | +38.0 (56.8 vs 18.8) | +26.2 (42.6 vs 16.4) | +17.2 (35.5 vs 18.2) |
+| Same seed 44: EFLA 44 vs DeltaNet 44    | +0.8 (91.7 vs 90.9) | -14.7 (57.7 vs 72.3) | -27.7 (44.9 vs 72.6) | +35.4 (58.7 vs 23.3) |
+
+Conclusion: swapping only the seeds flips which method wins under brightness (×3: +38.9 → -15.6, ×10: +28.5 → -30.0)
+and shrinks EFLA's lead at noise 0.2 (noise 0.2: +40.4 → +12.2); EFLA leads by 15+ points at 3 of 3 points with the
+paper's seeds and at 0 of 3 with them swapped.
+
+Retrained runs vs the saved runs/authors-seeds-swap/ (loss curve and all 32 sweep accuracies):
+  EFLA seed 43: bit-identical (max |Δ accuracy| 0.00 pp, loss curve identical; ...)
+  DeltaNet seed 44: bit-identical (max |Δ accuracy| 0.00 pp, loss curve identical; ...)
+```
+
+Each cell is EFLA's lead in points, with EFLA's and DeltaNet's accuracy (%) in brackets. The script also prints a
+short header first; here the conclusion is wrapped (it is one line) and the GPU and torch details are cut.
+
+**Tested on 2026-12-13.** GPU mode: 21 min wall clock (DeltaNet 18.3 min and EFLA 21.3 min, run in parallel), both
+runs exited with code 0, and both retrained runs are bit-identical to the saved `authors-seeds-swap` runs. Logs are
+in `logs/seed-swap-check/`. `--no-train` printed the same table and conclusion in 29 ms. The script runs Python with
+`-I -S`, which loads no installed packages, so the table relies on the standard library alone.
+
+The `authors-seeds-swap` runs were added post hoc, so they are not part of the registered verdict, which rests on
+seeds 0–4 ([Verdict](#verdict-falsified)). The script is the shortest way to see why one run per method can't
+carry the claim.
 
 ## Scope
 
@@ -296,12 +349,14 @@ Tested with `bash run.sh quick` on 2026-12-11: 21 min, both runs exited with cod
 | `matched-seeds-posthoc` | 5–9 for both methods | Post-hoc check: are the 5-seed gaps and spreads representative? | No, post hoc (see below) |
 | `authors-seeds-swap` | EFLA 43, DeltaNet 44 | With `authors-seeds`, gives same-seed pairs at the authors' two seeds | No, post hoc (see below) |
 | `quick-check` | DeltaNet 43, EFLA 44 | Written by `run.sh quick`: retrains `authors-seeds` and compares | No |
+| `seed-swap-check` | EFLA 43, DeltaNet 44 | Written by `falsify/seed_swap.sh`: retrains `authors-seeds-swap` and compares (see [Falsification](#falsification)) | No |
 
 Both methods build the same parameters in the same order and differ only in the recurrent update. With the same
 seed they therefore start from identical weights and see the same training batches.
 
 All 31 training runs behind the results exited with code 0 on the first attempt, so `logs/` contains no failed or
-retried runs.
+retried runs. The only interrupted log is a first start of the seed-swap check that we stopped on purpose (see the
+notes on the logs under [Files](#files)).
 
 ## Verdict rule (registered 2026-12-11, before the `matched-seeds` runs)
 
@@ -418,7 +473,7 @@ Hardware and software also differ from the authors'; see [Limitations](#limitati
 
 - [uv](https://docs.astral.sh/uv/) project: `pyproject.toml` plus a pinned `uv.lock`. Linux x86_64 only.
 - Python packages: Python 3.12.16, torch 2.11.0+cu128 (CUDA runtime 12.8, cuDNN 9.19.0), torchvision 0.26.0+cu128,
-  numpy 2.5.5, matplotlib 3.11.2, tqdm 4.70.1. All 33 run JSON files record the same torch, CUDA and GPU.
+  numpy 2.5.5, matplotlib 3.11.2, tqdm 4.70.1. All 35 run JSON files record the same torch, CUDA and GPU.
 - The torch wheel has kernels for sm_75 up to sm_120, so Blackwell GPUs such as the RTX 5060 Ti (compute
   capability 12.0) run natively. NVIDIA's
   [release notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) list driver ≥ 570.26 on Linux
@@ -440,6 +495,12 @@ Hardware and software also differ from the authors'; see [Limitations](#limitati
   `~/.venvs/efla-2512.12602` unless it is already set).
 - MNIST (about 64 MB) is downloaded into `data/` on the first run and is not part of this repository.
 
+## Agent trace
+
+This reproduction was done with Claude Code. The full session, with every prompt, tool call and output and with
+personal data removed, is published as an agent trace:
+[Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro-agent-trace](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro-agent-trace).
+
 ## Files
 
 | Path | Contents |
@@ -448,12 +509,13 @@ Hardware and software also differ from the authors'; see [Limitations](#limitati
 | [`run.sh`](run.sh) | Single entry point (`quick`, `analysis`, `full`) |
 | [`analyze.py`](analyze.py) | Tables, verdict, sensitivity, post-hoc and ablation results, `results.json`, plots |
 | [`diagnose_keys.py`](diagnose_keys.py) | Checkpoint diagnostic for the ablation (read-only) |
+| [`falsify/seed_swap.sh`](falsify/seed_swap.sh) | Falsification check: the authors' two seeds swapped, retrained on the GPU or read from the saved runs (`--no-train`); see [Falsification](#falsification) |
 | [`results.json`](results.json) | Claim, reported values, registered rule, measured values, verdict, entry point, hardware, runtime |
 | [`app.py`](app.py), `requirements.txt` | The Space's Gradio app: an explanation built from the saved results (read-only, CPU only, nothing is trained) |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Locked environment |
 | `runs/<name>/` | One JSON per run (all sweep accuracies, loss curve, timings, peak memory) and its checkpoint |
 | `logs/<name>/` | One log per run (command, full output, exit code, wall clock), `driver.log` (start, end and exit code of each run) and `nvidia-smi.csv` (GPU memory and utilisation every 2 s) |
-| `logs/analysis.log`, `logs/diagnose_keys.log` | Output of the analysis and of the checkpoint diagnostic |
+| `logs/analysis.log`, `logs/diagnose_keys.log`, `logs/seed-swap-check/report.log` | Output of the analysis, the checkpoint diagnostic and the seed-swap check |
 | `plots/` | `figure1_top_row.png`, `gap_per_seed.png`, `ablation_keys.png` |
 
 Notes on the logs:
@@ -464,6 +526,9 @@ Notes on the logs:
 - `logs/smoke/` and `logs/authors-seeds/` use a simpler driver-log format from before `run.sh` existed.
 - `logs/matched-seeds-posthoc/driver.log` ends with `xargs_exit=137` because the job queue was stopped on purpose
   after seed 9 (see the amendment above). All 10 runs in it exited with code 0.
+- `logs/seed-swap-check-stopped/` is a first start of `falsify/seed_swap.sh` on 2026-12-13. We stopped it after about
+  35 s, before either run finished, to fix how the script rounds the gaps (it printed −14.6 for a gap of −14.65, which
+  `analyze.py` shows as −14.7), then restarted it. `logs/seed-swap-check/` is from that complete run.
 
 Loading a checkpoint (they store `torch.__version__`, so allow that one type rather than turning off
 `weights_only`):

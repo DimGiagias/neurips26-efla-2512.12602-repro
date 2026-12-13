@@ -566,8 +566,12 @@ LIMITS = fill(r"""
 | `bash run.sh quick` | 21 min | Retrains the authors' seeds 43 and 44 and compares them with the saved runs (bit-identical here) |
 | `bash run.sh analysis` | under 1 min, no GPU | All tables, the verdict, `results.json` and the plots from the saved runs |
 | `bash run.sh full` | about 6 h | All 31 training runs from scratch into `rerun/` |
+| `bash falsify/seed_swap.sh` | 21 min | Retrains the authors' two seeds swapped (EFLA 43, DeltaNet 44) and shows how EFLA's lead changes (bit-identical to the saved runs here) |
+| `bash falsify/seed_swap.sh --no-train` | under 1 s, no GPU | The same seed-swap table from the saved runs, with Python's standard library only |
 
-Needs Linux x86_64 with an NVIDIA GPU and uv. On Windows, use `wsl -d Ubuntu -- bash run.sh quick`.
+`run.sh` needs Linux x86_64 with uv, plus an NVIDIA GPU for everything but `analysis`. `seed_swap.sh` needs the same
+for retraining, and only Python 3 with `--no-train`. On Windows, run them inside WSL2, e.g.
+`wsl -d Ubuntu -- bash run.sh quick`.
 
 ### Sources
 
@@ -575,6 +579,8 @@ Needs Linux x86_64 with an NVIDIA GPU and uv. On Windows, use `wsl -d Ubuntu -- 
 - Authors' code: [declare-lab/EFLA](https://github.com/declare-lab/EFLA/tree/f188eae5133bb3aa37c441980db5a440db396f05),
   pinned commit `f188eae`, CC-BY-4.0. The `mnist.py` in this Space is a modified copy.
 - Full write-up, logs and every run's results: `README.md` and the folders in the **Files** tab.
+- Agent trace: the full Claude Code session behind this reproduction,
+  [efla-2512-12602-smnist-repro-agent-trace](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/efla-2512-12602-smnist-repro-agent-trace).
 """, diff=f"{AUTHORS_DIFF:.1f}", title=PAPER_TITLE, arxiv=ARXIV)
 
 

@@ -1,0 +1,7 @@
+2026-12-13T15:06:22+02:00 baseline GPU memory: 2026 MiB, 16311 MiB
+2026-12-13T15:06:22+02:00 seed-swap-check start
+2026-12-13T15:06:22+02:00 START deltanet_seed44 attempt=1
+2026-12-13T15:06:22+02:00 START efla_seed43 attempt=1
+2026-12-13T15:24:39+02:00 END   deltanet_seed44 attempt=1 exit=0 wall_clock_s=1097
+2026-12-13T15:27:37+02:00 END   efla_seed43 attempt=1 exit=0 wall_clock_s=1275
+2026-12-13T15:27:37+02:00 seed-swap-check end | xargs_exit=0 (0 = all runs succeeded) | wall_clock_s=1275

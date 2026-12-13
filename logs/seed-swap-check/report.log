@@ -1,0 +1,18 @@
+Claim 2512.12602/figure-1 (sequential MNIST): does EFLA's lead over DeltaNet survive a swap of the seeds?
+
+Each cell: EFLA's lead in accuracy points (EFLA vs DeltaNet accuracy, %).
+EFLA 44 and DeltaNet 43 from runs/authors-seeds/ (saved); EFLA 43 and DeltaNet 44 from runs/seed-swap-check/ (retrained now).
+
+| Pairing                                 | clean               | ×3                   | ×10                  | noise 0.2            |
+|-----------------------------------------|---------------------|----------------------|----------------------|----------------------|
+| Paper, Figure 1 (≈, one run per method) | +0 (92 vs 92)       | +35 (58 vs 23)       | +25 (45 vs 20)       | +40 (59 vs 19)       |
+| Paper's pairing: EFLA 44 vs DeltaNet 43 | +0.2 (91.7 vs 91.5) | +38.9 (57.7 vs 18.8) | +28.5 (44.9 vs 16.4) | +40.4 (58.7 vs 18.2) |
+| Swapped: EFLA 43 vs DeltaNet 44         | +1.8 (92.7 vs 90.9) | -15.6 (56.8 vs 72.3) | -30.0 (42.6 vs 72.6) | +12.2 (35.5 vs 23.3) |
+| Same seed 43: EFLA 43 vs DeltaNet 43    | +1.2 (92.7 vs 91.5) | +38.0 (56.8 vs 18.8) | +26.2 (42.6 vs 16.4) | +17.2 (35.5 vs 18.2) |
+| Same seed 44: EFLA 44 vs DeltaNet 44    | +0.8 (91.7 vs 90.9) | -14.7 (57.7 vs 72.3) | -27.7 (44.9 vs 72.6) | +35.4 (58.7 vs 23.3) |
+
+Conclusion: swapping only the seeds flips which method wins under brightness (×3: +38.9 → -15.6, ×10: +28.5 → -30.0) and shrinks EFLA's lead at noise 0.2 (noise 0.2: +40.4 → +12.2); EFLA leads by 15+ points at 3 of 3 points with the paper's seeds and at 0 of 3 with them swapped.
+
+Retrained runs vs the saved runs/authors-seeds-swap/ (loss curve and all 32 sweep accuracies):
+  EFLA seed 43: bit-identical (max |Δ accuracy| 0.00 pp, loss curve identical; retrained on NVIDIA GeForce RTX 5060 Ti, torch 2.11.0+cu128)
+  DeltaNet seed 44: bit-identical (max |Δ accuracy| 0.00 pp, loss curve identical; retrained on NVIDIA GeForce RTX 5060 Ti, torch 2.11.0+cu128)
